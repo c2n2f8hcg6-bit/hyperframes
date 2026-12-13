@@ -1,0 +1,707 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+  {"id":"color-ground","type":"color","label":"Background","default":"#050505"},
+  {"id":"color-ink","type":"color","label":"Text","default":"#f2f0ec"},
+  {"id":"color-gold","type":"color","label":"Gold","default":"#c8a96a"},
+  {"id":"color-red","type":"color","label":"Accent red","default":"#c8283d"},
+  {"id":"font-display","type":"string","label":"Hero font","default":"Oswald"},
+  {"id":"font-body","type":"string","label":"Line font","default":"Montserrat"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #050505;
+        --color-ink: #f2f0ec;
+        --font-display: "Oswald";
+        --font-body: "Montserrat";
+        --color-gold: #c8a96a;
+        --color-red: #c8283d;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      .cam {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .cam video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      /* letterbox bars: cinematic frame inside the vertical canvas */
+      .bar {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        height: 150px;
+        background: #000;
+        z-index: 40;
+      }
+      #barTop {
+        top: 0;
+        transform-origin: 50% 0%;
+      }
+      #barBot {
+        bottom: 0;
+        transform-origin: 50% 100%;
+      }
+      #dip,
+      #flash {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        z-index: 45;
+        pointer-events: none;
+      }
+      #dip {
+        background: #000;
+      }
+      #flash {
+        background: #fff;
+      }
+      /* quiet lines: small spaced caps, the reference's title grammar */
+      .line {
+        position: absolute;
+        left: 120px;
+        width: 768px;
+        top: 700px;
+        z-index: 50;
+        text-align: center;
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 46px;
+        letter-spacing: 0.22em;
+        line-height: 1.35;
+        text-transform: uppercase;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+      }
+      .line .w {
+        display: inline-block;
+        opacity: 0;
+        margin: 0 0.12em;
+      }
+      @font-face {
+        font-family: "Oswald";
+        font-weight: 700;
+        src: url("assets/fonts/Oswald-700.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Great Vibes";
+        src: url("assets/fonts/GreatVibes.woff2") format("woff2");
+      }
+      /* kinetic stack (second reel's grammar) */
+      .kin {
+        position: absolute;
+        left: 130px;
+        width: 760px;
+        z-index: 50;
+        font-family: var(--font-display);
+        font-weight: 700;
+        text-transform: uppercase;
+        line-height: 0.92;
+        letter-spacing: 0.005em;
+      }
+      .kin .ln {
+        display: block;
+        white-space: nowrap;
+      }
+      .kin .solid {
+        color: var(--color-gold);
+        text-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+      }
+      .kin .outline {
+        color: transparent;
+        -webkit-text-stroke: 4px var(--color-gold);
+      }
+      .kin .red {
+        color: var(--color-red);
+        text-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+      }
+      .kin .red-o {
+        -webkit-text-stroke: 4px var(--color-red);
+      }
+      #script {
+        position: absolute;
+        left: 120px;
+        width: 768px;
+        top: 760px;
+        z-index: 50;
+        text-align: center;
+        color: var(--color-ink);
+        font-family: "Great Vibes";
+        font-size: 104px;
+        line-height: 1.1;
+      }
+      #script .sw {
+        display: block;
+      }
+      #endRule {
+        position: absolute;
+        left: 404px;
+        top: 1050px;
+        width: 200px;
+        height: 3px;
+        background: var(--color-ink);
+        z-index: 50;
+        transform-origin: 50% 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="29.77"
+      data-width="1080"
+      data-height="1920"
+      data-motion-blur="on"
+    >
+      <!-- ============ FOOTAGE (track 0) ============ -->
+      <div class="cam" id="cam1" style="z-index: 1">
+        <video
+          id="v1"
+          class="clip"
+          src="assets/clips/s1_walk.mp4"
+          data-start="0"
+          data-duration="3.22"
+          data-media-start="0.3"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="1.2"
+          playsinline
+        ></video>
+      </div>
+      <div class="cam" id="cam2" style="z-index: 2">
+        <video
+          id="v2"
+          class="clip"
+          src="assets/clips/s2_face.mp4"
+          data-start="3.22"
+          data-duration="2.15"
+          data-media-start="0.05"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="0.4"
+          playsinline
+        ></video>
+      </div>
+      <div class="cam" id="cam3" style="z-index: 3">
+        <video
+          id="v3"
+          class="clip"
+          src="assets/clips/s3_bag.mp4"
+          data-start="5.37"
+          data-duration="1.71"
+          data-media-start="0.1"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="0.55"
+          playsinline
+        ></video>
+      </div>
+      <div class="cam" id="cam4" style="z-index: 4">
+        <video
+          id="v4"
+          class="clip"
+          src="assets/clips/s3b_bag.mp4"
+          data-start="7.08"
+          data-duration="1.28"
+          data-media-start="0.1"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="0.55"
+          playsinline
+        ></video>
+      </div>
+      <div class="cam" id="cam5" style="z-index: 5">
+        <video
+          id="v5"
+          class="clip"
+          src="assets/clips/s4_squat.mp4"
+          data-start="8.36"
+          data-duration="2.14"
+          data-media-start="0.2"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="0.8"
+          playsinline
+        ></video>
+      </div>
+      <div class="cam" id="cam6" style="z-index: 6">
+        <video
+          id="v6"
+          class="clip"
+          src="assets/clips/s5_pull.mp4"
+          data-start="10.5"
+          data-duration="2.57"
+          data-media-start="0.2"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="0.3"
+          playsinline
+        ></video>
+      </div>
+      <div class="cam" id="cam7" style="z-index: 7">
+        <video
+          id="v7"
+          class="clip"
+          src="assets/clips/s6_dips.mp4"
+          data-start="13.07"
+          data-duration="2.14"
+          data-media-start="0.1"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="0.3"
+          playsinline
+        ></video>
+      </div>
+      <div class="cam" id="cam8" style="z-index: 8">
+        <video
+          id="v8"
+          class="clip"
+          src="assets/clips/s7_snatch.mp4"
+          data-start="15.64"
+          data-duration="6.42"
+          data-media-start="0.16"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="0.5"
+          playsinline
+        ></video>
+      </div>
+      <div class="cam" id="cam9" style="z-index: 9">
+        <video
+          id="v9"
+          class="clip"
+          src="assets/clips/s8_proud.mp4"
+          data-start="22.06"
+          data-duration="4.28"
+          data-media-start="0"
+          data-track-index="0"
+          data-has-audio="true"
+          data-volume="0.3"
+          playsinline
+        ></video>
+      </div>
+
+      <!-- ============ FRAME FX (untimed) ============ -->
+      <div id="dip"></div>
+      <div id="flash"></div>
+      <div class="bar" id="barTop"></div>
+      <div class="bar" id="barBot"></div>
+
+      <!-- ============ WORDS (track 1) ============ -->
+      <!-- big stacked kinetic type: solid + outline, gold with a red accent -->
+      <div
+        id="k1"
+        class="clip kin"
+        data-start="0"
+        data-duration="3.119"
+        data-track-index="1"
+        style="top: 400px"
+      >
+        <div class="ln solid" style="font-size: 270px">Lock</div>
+        <div class="ln outline" style="font-size: 270px">in.</div>
+      </div>
+      <div
+        id="k2"
+        class="clip kin"
+        data-start="3.22"
+        data-duration="2.101"
+        data-track-index="1"
+        style="top: 430px"
+      >
+        <div class="ln solid" style="font-size: 215px">Disci</div>
+        <div class="ln outline" style="font-size: 215px">pline</div>
+      </div>
+      <div id="t3" class="clip line" data-start="5.42" data-duration="1.609" data-track-index="1">
+        <span class="w">over</span>
+      </div>
+      <div
+        id="k3"
+        class="clip kin"
+        data-start="7.08"
+        data-duration="1.231"
+        data-track-index="1"
+        style="top: 450px"
+      >
+        <div class="ln solid" style="font-size: 190px">Moti</div>
+        <div class="ln outline" style="font-size: 190px">vation.</div>
+      </div>
+      <div
+        id="k4"
+        class="clip kin"
+        data-start="8.36"
+        data-duration="2.093"
+        data-track-index="1"
+        style="top: 420px"
+      >
+        <div class="ln red" style="font-size: 230px">F*ck</div>
+        <div class="ln outline red-o" style="font-size: 190px">limits.</div>
+      </div>
+      <div id="t6" class="clip line" data-start="10.603" data-duration="2.416" data-track-index="1">
+        <span class="w">When</span><span class="w">it</span><span class="w">hurts,</span>
+      </div>
+      <div id="t7" class="clip line" data-start="13.167" data-duration="1.945" data-track-index="1">
+        <span class="w">one</span><span class="w">more</span><span class="w">rep.</span>
+      </div>
+      <div
+        id="hero"
+        class="clip kin"
+        data-start="17.089"
+        data-duration="4.929"
+        data-track-index="1"
+        style="top: 360px"
+      >
+        <div class="ln solid" id="h1" style="font-size: 235px">Never</div>
+        <div class="ln outline" id="h2" style="font-size: 235px">give</div>
+        <div class="ln solid" id="h3" style="font-size: 235px">up.</div>
+      </div>
+      <div
+        id="k9"
+        class="clip kin"
+        data-start="22.536"
+        data-duration="3.757"
+        data-track-index="1"
+        style="top: 430px"
+      >
+        <div class="ln solid" style="font-size: 125px">Never let</div>
+        <div class="ln outline" style="font-size: 125px">the dream</div>
+        <div class="ln red" style="font-size: 230px">die.</div>
+      </div>
+      <!-- end: handwritten line -->
+      <div id="script" class="clip" data-start="26.496" data-duration="3.274" data-track-index="1">
+        <span class="sw">this is what</span><span class="sw">proud feels like</span>
+      </div>
+      <div
+        id="endRule"
+        class="clip"
+        data-start="26.496"
+        data-duration="3.274"
+        data-track-index="2"
+      ></div>
+
+      <!-- ============ SOUND (track 3) ============ -->
+      <audio
+        id="music"
+        class="clip"
+        src="assets/music/song.m4a"
+        data-start="0"
+        data-duration="29.77"
+        data-track-index="6"
+        data-volume="0.85"
+      ></audio>
+      <audio
+        id="sfxWhoosh1"
+        class="clip"
+        src="assets/sfx/whoosh-cinematic.mp3"
+        data-start="2.868"
+        data-duration="1.378"
+        data-media-start="2.2"
+        data-track-index="3"
+        data-volume="0.7"
+      ></audio>
+      <audio
+        id="sfxHit1"
+        class="clip"
+        src="assets/sfx/impact-bass-2.mp3"
+        data-start="2.868"
+        data-duration="1.965"
+        data-track-index="4"
+        data-volume="0.55"
+      ></audio>
+      <audio
+        id="sfxWhip1"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="6.929"
+        data-duration="0.564"
+        data-track-index="3"
+        data-volume="0.6"
+      ></audio>
+      <audio
+        id="sfxWhip2"
+        class="clip"
+        src="assets/sfx/whoosh.mp3"
+        data-start="8.212"
+        data-duration="0.538"
+        data-track-index="5"
+        data-volume="0.55"
+      ></audio>
+      <audio
+        id="sfxWhoosh2"
+        class="clip"
+        src="assets/sfx/whoosh-cinematic.mp3"
+        data-start="10.174"
+        data-duration="1.405"
+        data-media-start="2.2"
+        data-track-index="3"
+        data-volume="0.6"
+      ></audio>
+      <audio
+        id="sfxRiser"
+        class="clip"
+        src="assets/sfx/riser.mp3"
+        data-start="16.261"
+        data-duration="4.089"
+        data-track-index="3"
+        data-volume="0.8"
+        data-fade-in="0.6"
+      ></audio>
+      <audio
+        id="sfxPayoff"
+        class="clip"
+        src="assets/sfx/impact-bass-1.mp3"
+        data-start="20.319"
+        data-duration="1.76"
+        data-track-index="4"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="sfxEnd"
+        class="clip"
+        src="assets/sfx/impact-bass-2.mp3"
+        data-start="25.96"
+        data-duration="2.59"
+        data-fade-out="0.8"
+        data-track-index="5"
+        data-volume="0.6"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- helpers ----------
+      // words: blur-in per word, 0.08 s apart; exit: blur-out
+      function words(sel, inAt, outAt, opts = {}) {
+        const w = document.querySelectorAll(sel + " .w");
+        tl.fromTo(
+          w,
+          { opacity: 0, filter: "blur(10px)", y: opts.rise || 0 },
+          {
+            opacity: 1,
+            filter: "blur(0px)",
+            y: 0,
+            duration: 0.22,
+            ease: "power3.out",
+            stagger: opts.stagger || 0.08,
+          },
+          inAt,
+        );
+        tl.to(
+          w,
+          { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in", stagger: 0.03 },
+          outAt,
+        );
+      }
+      // deterministic camera shake on a wrapper
+      function shake(sel, at, amp, n, step) {
+        for (let i = 0; i < n; i++) {
+          const s = i % 2 ? -1 : 1;
+          const k = 1 - i / n;
+          tl.to(
+            sel,
+            { x: s * amp * k, y: -s * amp * 0.6 * k, duration: step, ease: "sine.inOut" },
+            at + i * step,
+          );
+        }
+        tl.to(sel, { x: 0, y: 0, duration: step, ease: "sine.out" }, at + n * step);
+      }
+
+      // ---------- frame ----------
+      gsap.set(".cam", { scale: 1, x: 0, y: 0 });
+      gsap.set("#cam8", { transformOrigin: "50% 8%" });
+      gsap.set(["#barTop", "#barBot"], { scaleY: 1 });
+
+      // kinetic stack: each line wipes up out of a mask, blur to sharp; exit blurs away
+      function kin(sel, times, outAt) {
+        const ls = document.querySelectorAll(sel + " .ln");
+        ls.forEach((el, i) => {
+          tl.fromTo(
+            el,
+            { clipPath: "inset(100% 0% 0% 0%)", y: 60, filter: "blur(8px)" },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              y: 0,
+              filter: "blur(0px)",
+              duration: 0.42,
+              ease: "expo.out",
+            },
+            times[i],
+          );
+        });
+        tl.to(
+          ls,
+          { opacity: 0, filter: "blur(12px)", duration: 0.18, ease: "power2.in", stagger: 0.04 },
+          outAt,
+        );
+      }
+
+      // ---------- 1. walk-in (0 – 3.2): slow push. LOCK is on frame 0 (the cover) ----------
+      tl.fromTo("#cam1", { scale: 1.0 }, { scale: 1.1, duration: 3.2, ease: "power1.inOut" }, 0);
+      tl.fromTo(
+        "#k1 .ln:nth-child(1)",
+        { scale: 1.08, transformOrigin: "0% 100%" },
+        { scale: 1, duration: 0.5, ease: "expo.out" },
+        0,
+      );
+      tl.fromTo(
+        "#k1 .ln:nth-child(2)",
+        { clipPath: "inset(100% 0% 0% 0%)", y: 60, filter: "blur(8px)" },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          y: 0,
+          filter: "blur(0px)",
+          duration: 0.42,
+          ease: "expo.out",
+        },
+        0.755,
+      );
+      tl.to(
+        "#k1 .ln",
+        { opacity: 0, filter: "blur(12px)", duration: 0.18, ease: "power2.in", stagger: 0.04 },
+        2.868,
+      );
+
+      // ---------- 2. hooded face (3.2 – 5.4): whip in, push ----------
+      tl.fromTo("#cam2", { x: 420, scale: 1.12 }, { x: 0, duration: 0.28, ease: "expo.out" }, 3.22);
+      tl.to("#cam2", { scale: 1.22, duration: 1.9, ease: "power1.inOut" }, 3.494);
+      kin("#k2", [3.367, 3.757], 5.077);
+
+      // ---------- 3. bag (5.4 – 7.1): punch-in + shakes — "over" ----------
+      tl.fromTo("#cam3", { scale: 1.35 }, { scale: 1.12, duration: 0.3, ease: "expo.out" }, 5.37);
+      shake("#cam3", 5.722, 14, 4, 0.05);
+      shake("#cam3", 6.376, 12, 4, 0.05);
+      words("#t3", 5.521, 6.829);
+
+      // ---------- 4. bag 2 (7.1 – 8.4): horizontal whip — MOTIVATION ----------
+      tl.fromTo(
+        "#cam4",
+        { x: -480, scale: 1.15 },
+        { x: 0, duration: 0.25, ease: "expo.out" },
+        7.08,
+      );
+      shake("#cam4", 7.572, 12, 4, 0.05);
+      kin("#k3", [7.129, 7.356], 8.084);
+
+      // ---------- 5. squat (8.4 – 10.7): zoom-through in — F*CK LIMITS ----------
+      tl.to("#cam4", { scale: 1.6, duration: 0.18, ease: "power3.in" }, 8.183);
+      tl.fromTo("#cam5", { scale: 1.7 }, { scale: 1.05, duration: 0.4, ease: "expo.out" }, 8.36);
+      tl.to("#cam5", { scale: 1.12, duration: 1.7, ease: "none" }, 8.77);
+      kin("#k4", [8.453, 8.918], 10.239);
+
+      // ---------- 6. pull-ups (10.7 – 13.2): vertical whip up ----------
+      tl.fromTo("#cam6", { y: 640, scale: 1.12 }, { y: 0, duration: 0.3, ease: "expo.out" }, 10.5);
+      tl.to("#cam6", { scale: 1.2, duration: 2.2, ease: "power1.inOut" }, 10.808);
+      words("#t6", 10.706, 12.813, { stagger: 0.14 });
+
+      // ---------- 7. dips (13.2 – 15.4): punch, then dip to black ----------
+      tl.fromTo("#cam7", { scale: 1.3 }, { scale: 1.08, duration: 0.3, ease: "expo.out" }, 13.07);
+      shake("#cam7", 13.41, 10, 4, 0.05);
+      words("#t7", 13.265, 14.87, { stagger: 0.14 });
+      tl.to("#dip", { opacity: 1, duration: 0.25, ease: "power2.in" }, 14.967);
+
+      // ---------- 8. SNATCH — the payoff (15.8 – 22.4) ----------
+      tl.to("#dip", { opacity: 0, duration: 0.35, ease: "power2.out" }, 15.64);
+      tl.fromTo(
+        "#cam8",
+        { scale: 1.28 },
+        { scale: 1.04, duration: 4.5, ease: "power2.inOut" },
+        15.64,
+      );
+      tl.to(["#barTop", "#barBot"], { scaleY: 1.35, duration: 1.2, ease: "power2.inOut" }, 16.5);
+      const mIn = { clipPath: "inset(100% 0% 0% 0%)", y: 70, filter: "blur(10px)" };
+      const mTo = {
+        clipPath: "inset(0% 0% 0% 0%)",
+        y: 0,
+        filter: "blur(0px)",
+        duration: 0.5,
+        ease: "expo.out",
+      };
+      tl.fromTo("#h1", mIn, { ...mTo }, 17.296);
+      tl.fromTo("#h2", mIn, { ...mTo }, 18.538);
+      // catch / lockout: flash + impact + UP.
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.04, ease: "none" }, 20.329);
+      tl.to("#flash", { opacity: 0, duration: 0.45, ease: "power2.out" }, 20.39);
+      tl.fromTo(
+        "#h3",
+        { clipPath: "inset(0% 0% 0% 0%)", opacity: 0, scale: 1.5, transformOrigin: "0% 50%" },
+        { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" },
+        20.35,
+      );
+      tl.to("#cam8", { scale: 1.12, duration: 0.25, ease: "expo.out" }, 20.35);
+      shake("#cam8", 20.358, 22, 6, 0.045);
+      tl.to("#cam8", { scale: 1.0, duration: 1.7, ease: "power2.out" }, 20.6);
+      tl.to(["#barTop", "#barBot"], { scaleY: 0, duration: 0.22, ease: "expo.out" }, 20.35);
+      tl.to(["#barTop", "#barBot"], { scaleY: 1, duration: 0.6, ease: "power2.inOut" }, 21.4);
+      tl.to(
+        "#hero .ln",
+        { opacity: 0, filter: "blur(12px)", duration: 0.2, ease: "power2.in", stagger: 0.04 },
+        21.768,
+      );
+
+      // ---------- 9. proud moment (22.4 – 26.9): NEVER LET THE DREAM DIE ----------
+      tl.fromTo(
+        "#cam9",
+        { scale: 1.0 },
+        { scale: 1.14, duration: 4.5, ease: "power1.inOut" },
+        22.06,
+      );
+      kin("#k9", [22.583, 23.154, 23.962], 25.912);
+      tl.to("#dip", { opacity: 1, duration: 0.4, ease: "power2.in" }, 25.96);
+
+      // ---------- 10. end card (26.9 – 29.5): handwritten line ----------
+      tl.fromTo(
+        "#script .sw",
+        { opacity: 0, filter: "blur(10px)", clipPath: "inset(0% 100% 0% 0%)" },
+        {
+          opacity: 1,
+          filter: "blur(0px)",
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.9,
+          ease: "power2.out",
+          stagger: 0.55,
+        },
+        26.548,
+      );
+      tl.fromTo("#endRule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 27.691);
+      tl.to(
+        ["#script .sw", "#endRule"],
+        { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" },
+        29.406,
+      );
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

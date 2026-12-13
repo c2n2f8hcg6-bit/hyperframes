@@ -1,0 +1,6 @@
+# personal footage, the song and render outputs stay local (public repo)
+assets/clips/
+assets/music/
+renders/
+.hyperframes/
+node_modules/
