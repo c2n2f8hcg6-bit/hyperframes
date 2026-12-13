@@ -50,7 +50,7 @@ def automation(points):
 # id, plate, start, end, media-start, rate lane (clip seconds) or constant rate, plate length
 PLATES = {
     "p_walk": 3.6, "p_bagA": 6.93, "p_bagB": 7.43, "p_pull": 7.93, "p_squat": 7.43,
-    "p_dips": 7.98, "p_dips2": 6.2, "p_snatch": 7.63, "p_face": 1.8, "p_head": 4.58,
+    "p_dips": 7.98, "p_dips2": 6.2, "p_box1": 10.0, "p_box2": 10.0, "p_box3": 10.0, "p_snatch": 7.63, "p_face": 1.8, "p_head": 4.58,
 }
 shots = []
 
@@ -67,11 +67,12 @@ def shot(sid, plate, start, end, ms, lane):
 
 shot("v0", "p_walk", 0, T0, 0.3, 1.0)  # intro under the control centre
 # two bars an exercise, near real speed, so whole sets of reps and combos play out
-shot("v1", "p_bagA", bar(1), bar(3), 3.0, 0.95)  # punch combos
+shot("v1", "p_box3", bar(1), bar(3), 1.6, 1.0)  # punch combos on the bag, bag in frame
 shot("v2", "p_dips", bar(3), bar(5), 0.25, 1.0)  # dips, several reps
-shot("v3", "p_pull", bar(5), bar(8), 0.2, 1.1)  # pull-up set, three bars
+shot("v3", "p_pull", bar(5), bar(7), 0.2, 1.1)  # pull-up set
+shot("v35", "p_box1", bar(7), bar(8), 1.4, 0.6)  # slow-motion combo into the bag
 shot("v4", "p_squat", bar(8), bar(10), 0.3, 0.9)  # squat reps
-shot("v5", "p_bagB", bar(10), bar(12), 3.0, 1.0)  # second round on the bag
+shot("v5", "p_box2", bar(10), bar(12), 6.0, 1.0)  # second round on the bag
 shot("v6", "p_dips2", bar(12), bar(14), 0.2, 1.0)  # later dips set
 
 # snatch: two bars before the drop; the catch (plate 3.8 s) lands exactly on it
@@ -147,13 +148,14 @@ A('gsap.set("#flash", { opacity: 0 });')
 A('gsap.set(["#barTop", "#barBot"], { scaleY: 1 });')
 A(f'tl.fromTo("#cam_v0", {{ scale: 1.06 }}, {{ scale: 1.14, duration: {round(T0 - 0.35, 3)}, ease: "none" }}, 0);')
 A(f'tl.to("#cam_v0", {{ scale: 1.45, duration: 0.35, ease: "power3.in" }}, {round(T0 - 0.35, 3)});')
-A(f'tl.fromTo("#cam_v1", {{ scale: 1.2 }}, {{ scale: 1.08, duration: {round(2 * BAR, 3)}, ease: "power2.out" }}, {bar(1)});')
+A(f'tl.fromTo("#cam_v1", {{ scale: 1.12 }}, {{ scale: 1.0, duration: {round(2 * BAR, 3)}, ease: "power2.out" }}, {bar(1)});')
 A(f'tl.fromTo("#cam_v2", {{ scale: 1.03, y: 30 }}, {{ scale: 1.15, y: 0, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(3)});')
-A(f'tl.fromTo("#cam_v3", {{ scale: 1.02, y: 60 }}, {{ scale: 1.2, y: -20, duration: {round(3 * BAR - 0.22, 3)}, ease: "power1.inOut" }}, {bar(5)});')
-A(f'tl.to("#cam_v3", {{ scale: 1.6, duration: 0.22, ease: "power3.in" }}, {round(bar(8) - 0.22, 3)});')
+A(f'tl.fromTo("#cam_v3", {{ scale: 1.02, y: 60 }}, {{ scale: 1.16, y: -20, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(5)});')
+A(f'tl.fromTo("#cam_v35", {{ scale: 1.0 }}, {{ scale: 1.1, duration: {round(BAR - 0.22, 3)}, ease: "power1.inOut" }}, {bar(7)});')
+A(f'tl.to("#cam_v35", {{ scale: 1.5, duration: 0.22, ease: "power3.in" }}, {round(bar(8) - 0.22, 3)});')
 A(f'tl.fromTo("#cam_v4", {{ scale: 1.5 }}, {{ scale: 1.06, duration: 0.6, ease: "expo.out" }}, {bar(8)});')
 A(f'tl.to("#cam_v4", {{ scale: 1.14, duration: {round(2 * BAR - 0.6, 3)}, ease: "none" }}, {round(bar(8) + 0.6, 3)});')
-A(f'tl.fromTo("#cam_v5", {{ scale: 1.08, x: 30 }}, {{ scale: 1.2, x: -30, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(10)});')
+A(f'tl.fromTo("#cam_v5", {{ scale: 1.0, x: 20 }}, {{ scale: 1.1, x: -20, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(10)});')
 A(f'tl.fromTo("#cam_v6", {{ scale: 1.04, y: -30 }}, {{ scale: 1.14, y: 10, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(12)});')
 A('gsap.set("#cam_v8", { transformOrigin: "50% 8%" });')
 A(f'tl.fromTo("#cam_v8", {{ scale: 1.25 }}, {{ scale: 1.04, duration: {round(catch_t, 3)}, ease: "power2.inOut" }}, {SNATCH_IN});')

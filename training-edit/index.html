@@ -208,12 +208,12 @@
         <video
           id="v1"
           class="clip"
-          src="assets/plates/p_bagA.mp4"
+          src="assets/plates/p_box3.mp4"
           data-start="2.832"
           data-duration="3.664"
-          data-media-start="3.0"
+          data-media-start="1.6"
           data-track-index="0"
-          data-playback-rate="0.95"
+          data-playback-rate="1.0"
           muted
           playsinline
         ></video>
@@ -238,7 +238,7 @@
           class="clip"
           src="assets/plates/p_pull.mp4"
           data-start="10.16"
-          data-duration="5.496"
+          data-duration="3.664"
           data-media-start="0.2"
           data-track-index="0"
           data-playback-rate="1.1"
@@ -246,7 +246,21 @@
           playsinline
         ></video>
       </div>
-      <div class="cam" id="cam_v4" style="z-index: 5">
+      <div class="cam" id="cam_v35" style="z-index: 5">
+        <video
+          id="v35"
+          class="clip"
+          src="assets/plates/p_box1.mp4"
+          data-start="13.824"
+          data-duration="1.832"
+          data-media-start="1.4"
+          data-track-index="0"
+          data-playback-rate="0.6"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <div class="cam" id="cam_v4" style="z-index: 6">
         <video
           id="v4"
           class="clip"
@@ -260,21 +274,21 @@
           playsinline
         ></video>
       </div>
-      <div class="cam" id="cam_v5" style="z-index: 6">
+      <div class="cam" id="cam_v5" style="z-index: 7">
         <video
           id="v5"
           class="clip"
-          src="assets/plates/p_bagB.mp4"
+          src="assets/plates/p_box2.mp4"
           data-start="19.321"
           data-duration="3.664"
-          data-media-start="3.0"
+          data-media-start="6.0"
           data-track-index="0"
           data-playback-rate="1.0"
           muted
           playsinline
         ></video>
       </div>
-      <div class="cam" id="cam_v6" style="z-index: 7">
+      <div class="cam" id="cam_v6" style="z-index: 8">
         <video
           id="v6"
           class="clip"
@@ -288,7 +302,7 @@
           playsinline
         ></video>
       </div>
-      <div class="cam" id="cam_v8" style="z-index: 8">
+      <div class="cam" id="cam_v8" style="z-index: 9">
         <video
           id="v8"
           class="clip"
@@ -302,7 +316,7 @@
           playsinline
         ></video>
       </div>
-      <div class="cam" id="cam_v9" style="z-index: 9">
+      <div class="cam" id="cam_v9" style="z-index: 10">
         <video
           id="v9"
           class="clip"
@@ -486,8 +500,8 @@
       tl.to("#cam_v0", { scale: 1.45, duration: 0.35, ease: "power3.in" }, 2.482);
       tl.fromTo(
         "#cam_v1",
-        { scale: 1.2 },
-        { scale: 1.08, duration: 3.664, ease: "power2.out" },
+        { scale: 1.12 },
+        { scale: 1.0, duration: 3.664, ease: "power2.out" },
         2.832,
       );
       tl.fromTo(
@@ -499,10 +513,16 @@
       tl.fromTo(
         "#cam_v3",
         { scale: 1.02, y: 60 },
-        { scale: 1.2, y: -20, duration: 5.276, ease: "power1.inOut" },
+        { scale: 1.16, y: -20, duration: 3.664, ease: "power1.inOut" },
         10.16,
       );
-      tl.to("#cam_v3", { scale: 1.6, duration: 0.22, ease: "power3.in" }, 15.436);
+      tl.fromTo(
+        "#cam_v35",
+        { scale: 1.0 },
+        { scale: 1.1, duration: 1.612, ease: "power1.inOut" },
+        13.824,
+      );
+      tl.to("#cam_v35", { scale: 1.5, duration: 0.22, ease: "power3.in" }, 15.436);
       tl.fromTo(
         "#cam_v4",
         { scale: 1.5 },
@@ -512,8 +532,8 @@
       tl.to("#cam_v4", { scale: 1.14, duration: 3.064, ease: "none" }, 16.256);
       tl.fromTo(
         "#cam_v5",
-        { scale: 1.08, x: 30 },
-        { scale: 1.2, x: -30, duration: 3.664, ease: "power1.inOut" },
+        { scale: 1.0, x: 20 },
+        { scale: 1.1, x: -20, duration: 3.664, ease: "power1.inOut" },
         19.321,
       );
       tl.fromTo(
