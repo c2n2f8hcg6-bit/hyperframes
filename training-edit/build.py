@@ -10,7 +10,8 @@ BPM = 131.0
 B = 60.0 / BPM  # one beat, s
 BAR = 4 * B
 TAP = 0.9  # the play tap in the control-centre intro; the song starts here
-T0 = TAP + (15.859 - 14.027)  # first downbeat after the tap (song file starts on a beat)
+SONG_IN = 1.10  # where the song file starts in the screen recording
+T0 = TAP + (1.2 + BAR - SONG_IN)  # the second downbeat of the song: montage bar 1
 
 
 def bar(n, beat=0.0):
@@ -18,8 +19,8 @@ def bar(n, beat=0.0):
     return round(T0 + (n - 1) * BAR + beat * B, 3)
 
 
-DROP = bar(9)  # the song comes back in: the snatch catch
-END = bar(11)  # proud shot ends, end card starts
+DROP = bar(16)  # the song comes back in (30.5 s in the recording): the snatch catch
+END = bar(18)  # snatch hold ends, proud shot starts
 TOTAL = round(bar(12, 2), 3)
 
 
@@ -49,7 +50,7 @@ def automation(points):
 # id, plate, start, end, media-start, rate lane (clip seconds) or constant rate, plate length
 PLATES = {
     "p_walk": 3.6, "p_bagA": 6.93, "p_bagB": 7.43, "p_pull": 7.93, "p_squat": 7.43,
-    "p_dips": 7.98, "p_snatch": 7.63, "p_face": 1.8, "p_head": 4.58,
+    "p_dips": 7.98, "p_dips2": 6.2, "p_snatch": 7.63, "p_face": 1.8, "p_head": 4.58,
 }
 shots = []
 
@@ -65,15 +66,16 @@ def shot(sid, plate, start, end, ms, lane):
 
 
 shot("v0", "p_walk", 0, T0, 0.3, 1.0)  # intro under the control centre
-# cinematic pacing: one or two bars a shot, each a full rep or combo, mostly slow motion
-shot("v1", "p_bagA", bar(1), bar(2), 3.15, 0.8)  # punch flurry
-shot("v2", "p_dips", bar(2), bar(3), 0.75, 0.62)  # one full dip, slow
-shot("v3", "p_pull", bar(3), bar(5), 0.45, 0.9)  # pull-up reps, two bars
-shot("v4", "p_squat", bar(5), bar(6), 0.35, 0.85)  # down and drive up
-shot("v5", "p_bagB", bar(6), bar(7), 4.95, 0.7)  # second combo
+# two bars an exercise, near real speed, so whole sets of reps and combos play out
+shot("v1", "p_bagA", bar(1), bar(3), 3.0, 0.95)  # punch combos
+shot("v2", "p_dips", bar(3), bar(5), 0.25, 1.0)  # dips, several reps
+shot("v3", "p_pull", bar(5), bar(8), 0.2, 1.1)  # pull-up set, three bars
+shot("v4", "p_squat", bar(8), bar(10), 0.3, 0.9)  # squat reps
+shot("v5", "p_bagB", bar(10), bar(12), 3.0, 1.0)  # second round on the bag
+shot("v6", "p_dips2", bar(12), bar(14), 0.2, 1.0)  # later dips set
 
 # snatch: two bars before the drop; the catch (plate 3.8 s) lands exactly on it
-SNATCH_IN = bar(7)
+SNATCH_IN = bar(14)
 catch_t = DROP - SNATCH_IN
 sn_lane = [(0, 0.9), (2.2, 0.9), (2.55, 0.38), (catch_t, 0.38), (catch_t + 0.25, 0.5), (END - SNATCH_IN, 0.45)]
 ms_sn = round(3.8 - lane_consumed(sn_lane, catch_t), 3)
@@ -123,13 +125,13 @@ def line(lid, start, dur, words):
 texts = "\n".join(
     [
         kin("k1", bar(1), BAR - 0.05, 420, [("Lock", "solid", 270), ("in.", "outline", 270)]),
-        kin("k2", bar(2), BAR - 0.05, 430, [("Disci", "solid", 215), ("pline", "outline", 215)]),
-        line("t3", bar(3), BAR - 0.05, "over"),
-        kin("k4", bar(4), BAR - 0.05, 450, [("Moti", "solid", 190), ("vation.", "outline", 190)]),
-        kin("k5", bar(5), BAR - 0.05, 420, [("F*ck", "red", 240), ("limits.", "outline red-o", 190)]),
-        line("t6", bar(6), BAR - 0.05, "when it hurts,"),
-        line("t7", bar(7), BAR - 0.05, "one more rep."),
-        kin("hero", bar(8), END - bar(8) - 0.3, 360, [("Never", "solid", 235), ("give", "outline", 235), ("up.", "solid", 235)]),
+        kin("k2", bar(3), BAR - 0.05, 430, [("Disci", "solid", 215), ("pline", "outline", 215)]),
+        line("t3", bar(5), BAR - 0.05, "over"),
+        kin("k4", bar(6), BAR - 0.05, 450, [("Moti", "solid", 190), ("vation.", "outline", 190)]),
+        kin("k5", bar(8), BAR - 0.05, 420, [("F*ck", "red", 240), ("limits.", "outline red-o", 190)]),
+        line("t6", bar(10), BAR - 0.05, "when it hurts,"),
+        line("t7", bar(12), BAR - 0.05, "one more rep."),
+        kin("hero", bar(15), END - bar(15) - 0.3, 360, [("Never", "solid", 235), ("give", "outline", 235), ("up.", "solid", 235)]),
         kin("k9", END + 0.1, 2 * BAR - 0.2, 430, [("Never let", "solid", 125), ("the dream", "outline", 125), ("die.", "red", 230)]),
     ]
 )
@@ -145,13 +147,14 @@ A('gsap.set("#flash", { opacity: 0 });')
 A('gsap.set(["#barTop", "#barBot"], { scaleY: 1 });')
 A(f'tl.fromTo("#cam_v0", {{ scale: 1.06 }}, {{ scale: 1.14, duration: {round(T0 - 0.35, 3)}, ease: "none" }}, 0);')
 A(f'tl.to("#cam_v0", {{ scale: 1.45, duration: 0.35, ease: "power3.in" }}, {round(T0 - 0.35, 3)});')
-A(f'tl.fromTo("#cam_v1", {{ scale: 1.22 }}, {{ scale: 1.1, duration: {round(BAR, 3)}, ease: "power2.out" }}, {bar(1)});')
-A(f'tl.fromTo("#cam_v2", {{ scale: 1.04, y: 30 }}, {{ scale: 1.14, y: 0, duration: {round(BAR, 3)}, ease: "power1.inOut" }}, {bar(2)});')
-A(f'tl.fromTo("#cam_v3", {{ scale: 1.02, y: 60 }}, {{ scale: 1.2, y: -20, duration: {round(2 * BAR - 0.22, 3)}, ease: "power1.inOut" }}, {bar(3)});')
-A(f'tl.to("#cam_v3", {{ scale: 1.6, duration: 0.22, ease: "power3.in" }}, {round(bar(5) - 0.22, 3)});')
-A(f'tl.fromTo("#cam_v4", {{ scale: 1.5 }}, {{ scale: 1.06, duration: 0.6, ease: "expo.out" }}, {bar(5)});')
-A(f'tl.to("#cam_v4", {{ scale: 1.12, duration: {round(BAR - 0.6, 3)}, ease: "none" }}, {round(bar(5) + 0.6, 3)});')
-A(f'tl.fromTo("#cam_v5", {{ scale: 1.08, x: 30 }}, {{ scale: 1.18, x: -30, duration: {round(BAR, 3)}, ease: "power1.inOut" }}, {bar(6)});')
+A(f'tl.fromTo("#cam_v1", {{ scale: 1.2 }}, {{ scale: 1.08, duration: {round(2 * BAR, 3)}, ease: "power2.out" }}, {bar(1)});')
+A(f'tl.fromTo("#cam_v2", {{ scale: 1.03, y: 30 }}, {{ scale: 1.15, y: 0, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(3)});')
+A(f'tl.fromTo("#cam_v3", {{ scale: 1.02, y: 60 }}, {{ scale: 1.2, y: -20, duration: {round(3 * BAR - 0.22, 3)}, ease: "power1.inOut" }}, {bar(5)});')
+A(f'tl.to("#cam_v3", {{ scale: 1.6, duration: 0.22, ease: "power3.in" }}, {round(bar(8) - 0.22, 3)});')
+A(f'tl.fromTo("#cam_v4", {{ scale: 1.5 }}, {{ scale: 1.06, duration: 0.6, ease: "expo.out" }}, {bar(8)});')
+A(f'tl.to("#cam_v4", {{ scale: 1.14, duration: {round(2 * BAR - 0.6, 3)}, ease: "none" }}, {round(bar(8) + 0.6, 3)});')
+A(f'tl.fromTo("#cam_v5", {{ scale: 1.08, x: 30 }}, {{ scale: 1.2, x: -30, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(10)});')
+A(f'tl.fromTo("#cam_v6", {{ scale: 1.04, y: -30 }}, {{ scale: 1.14, y: 10, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(12)});')
 A('gsap.set("#cam_v8", { transformOrigin: "50% 8%" });')
 A(f'tl.fromTo("#cam_v8", {{ scale: 1.25 }}, {{ scale: 1.04, duration: {round(catch_t, 3)}, ease: "power2.inOut" }}, {SNATCH_IN});')
 A(f'tl.to(["#barTop", "#barBot"], {{ scaleY: 1.35, duration: 1.4, ease: "power2.inOut" }}, {round(SNATCH_IN + 2.2, 3)});')
@@ -166,17 +169,17 @@ A(f'tl.fromTo("#cam_v9", {{ scale: 1.0 }}, {{ scale: 1.12, duration: {round(2 * 
 A(f'tl.to("#dip", {{ opacity: 1, duration: 0.9, ease: "power2.in" }}, {round(PROUD_END - 0.9, 3)});')
 # titles
 A(f'kinIn("#k1", [{bar(1)}, {bar(1, 1)}], {round(bar(2) - 0.22, 3)});')
-A(f'kinIn("#k2", [{bar(2, 0.3)}, {bar(2, 1.3)}], {round(bar(3) - 0.22, 3)});')
-A(f'words("#t3", {bar(3, 0.2)}, {round(bar(4) - 0.22, 3)});')
-A(f'kinIn("#k4", [{bar(4)}, {bar(4, 1)}], {round(bar(5) - 0.22, 3)});')
-A(f'kinIn("#k5", [{bar(5)}, {bar(5, 2)}], {round(bar(6) - 0.22, 3)});')
-A(f'words("#t6", {bar(6, 0.2)}, {round(bar(7) - 0.22, 3)});')
-A(f'words("#t7", {bar(7, 0.2)}, {round(bar(8) - 0.22, 3)});')
-A(f'kinOnly("#hero .ln:nth-child(1)", {bar(8)});')
-A(f'kinOnly("#hero .ln:nth-child(2)", {bar(8, 2)});')
+A(f'kinIn("#k2", [{bar(3, 0.3)}, {bar(3, 1.3)}], {round(bar(4) - 0.22, 3)});')
+A(f'words("#t3", {bar(5, 0.2)}, {round(bar(6) - 0.22, 3)});')
+A(f'kinIn("#k4", [{bar(6)}, {bar(6, 1)}], {round(bar(7) - 0.22, 3)});')
+A(f'kinIn("#k5", [{bar(8)}, {bar(8, 2)}], {round(bar(9) - 0.22, 3)});')
+A(f'words("#t6", {bar(10, 0.2)}, {round(bar(11) - 0.22, 3)});')
+A(f'words("#t7", {bar(12, 0.2)}, {round(bar(13) - 0.22, 3)});')
+A(f'kinOnly("#hero .ln:nth-child(1)", {bar(15)});')
+A(f'kinOnly("#hero .ln:nth-child(2)", {bar(15, 2)});')
 A(f'tl.fromTo("#hero .ln:nth-child(3)", {{ opacity: 0, scale: 1.5, transformOrigin: "0% 50%" }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }}, {DROP});')
 A(f'tl.to("#hero .ln", {{ opacity: 0, filter: "blur(12px)", duration: 0.25, ease: "power2.in", stagger: 0.04 }}, {round(END - 0.35, 3)});')
-A(f'kinIn("#k9", [{round(END + 0.1, 3)}, {bar(11, 1.5)}, {bar(11, 3)}], {round(PROUD_END - 0.35, 3)});')
+A(f'kinIn("#k9", [{round(END + 0.1, 3)}, {bar(18, 1.5)}, {bar(18, 3)}], {round(PROUD_END - 0.35, 3)});')
 
 motion = "\n      ".join(js)
 
