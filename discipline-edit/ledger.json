@@ -1,0 +1,215 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "s0->s1",
+      "cut": 1.6,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s0",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s1",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s1->s2",
+      "cut": 1.97,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s1",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s2",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s2->s3",
+      "cut": 2.27,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s2",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s3",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s3->s4",
+      "cut": 2.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s3",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s4",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s4->s5",
+      "cut": 3.13,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s4",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s5",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s5->s6",
+      "cut": 3.93,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s5",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s6",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s6->s7",
+      "cut": 4.17,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s6",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s7",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s7->s8",
+      "cut": 5.4,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s7",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s8",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s8->s9",
+      "cut": 5.73,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s8",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s9",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s9->s10",
+      "cut": 6.13,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s9",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s10",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s10->s11",
+      "cut": 6.37,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s10",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s11",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s11->s12",
+      "cut": 7.13,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s11",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s12",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s12->s13",
+      "cut": 8.56,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#s12",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s13",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "s13->s14 arrival",
+      "cut": 8.8,
+      "technique": "inverse zoom-through",
+      "exit": {
+        "selector": "#s13",
+        "axis": "z",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#s14",
+        "axis": "z",
+        "dir": -1
+      }
+    }
+  ]
+}
