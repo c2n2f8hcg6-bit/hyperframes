@@ -222,12 +222,12 @@
         <video
           id="v2"
           class="clip"
-          src="assets/plates/p_face.mp4"
+          src="assets/plates/p_dips.mp4"
           data-start="4.564"
           data-duration="1.832"
-          data-media-start="0.0"
+          data-media-start="3.3"
           data-track-index="0"
-          data-playback-rate="0.95"
+          data-automation='{"version": 1, "lanes": [{"target": "rate", "points": [{"t": 0, "v": 1.0}, {"t": 0.3, "v": 1.0}, {"t": 0.42, "v": 0.3}, {"t": 1.0, "v": 0.3}, {"t": 1.15, "v": 1.6}, {"t": 1.832, "v": 1.6}]}]}'
           muted
           playsinline
         ></video>
@@ -638,7 +638,8 @@
         { x: 0, duration: 0.28, ease: "expo.out" },
         4.564,
       );
-      tl.to("#cam_v2", { scale: 1.24, duration: 1.532, ease: "power1.inOut" }, 4.844);
+      tl.to("#cam_v2", { scale: 1.24, duration: 0.7, ease: "power2.inOut" }, 4.914);
+      shake("#cam_v2", 5.664, 14, 5, 0.045);
       tl.fromTo(
         "#cam_v3",
         { y: 760, scale: 1.1 },

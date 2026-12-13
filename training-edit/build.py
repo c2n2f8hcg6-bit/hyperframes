@@ -67,7 +67,8 @@ def shot(sid, plate, start, end, ms, lane):
 shot("v0", "p_walk", 0, T0, 0.3, 1.0)  # intro under the control centre
 d = bar(2) - bar(1)
 shot("v1", "p_bagA", bar(1), bar(2), 2.9, [(0, 1.0), (0.32, 1.0), (0.45, 0.3), (1.05, 0.3), (1.2, 1.7), (d, 1.7)])
-shot("v2", "p_face", bar(2), bar(3), 0.0, 0.95)
+d = bar(3) - bar(2)
+shot("v2", "p_dips", bar(2), bar(3), 3.3, [(0, 1.0), (0.3, 1.0), (0.42, 0.3), (1.0, 0.3), (1.15, 1.6), (d, 1.6)])
 d = bar(4) - bar(3)
 shot("v3", "p_pull", bar(3), bar(4), 0.45, [(0, 1.4), (0.55, 1.4), (0.7, 0.3), (1.25, 0.3), (1.35, 1.6), (d, 1.6)])
 d = bar(5) - bar(4)
@@ -176,7 +177,8 @@ A(f'shake("#cam_v1", {round(bar(1) + 0.5, 3)}, 16, 5, 0.045);')
 A(f'tl.to("#cam_v1", {{ scale: 1.2, duration: 0.25, ease: "expo.out" }}, {round(bar(1) + 1.2, 3)});')
 # bar 2 face: whip in from the right, slow push
 A(f'tl.fromTo("#cam_v2", {{ x: 520, scale: 1.12 }}, {{ x: 0, duration: 0.28, ease: "expo.out" }}, {bar(2)});')
-A(f'tl.to("#cam_v2", {{ scale: 1.24, duration: {round(BAR - 0.3, 3)}, ease: "power1.inOut" }}, {round(bar(2) + 0.28, 3)});')
+A(f'tl.to("#cam_v2", {{ scale: 1.24, duration: 0.7, ease: "power2.inOut" }}, {round(bar(2) + 0.35, 3)});')
+A(f'shake("#cam_v2", {round(bar(2) + 1.1, 3)}, 14, 5, 0.045);')
 # bar 3 pull: vertical whip up, push in while he hangs at the top
 A(f'tl.fromTo("#cam_v3", {{ y: 760, scale: 1.1 }}, {{ y: 0, duration: 0.3, ease: "expo.out" }}, {bar(3)});')
 A(f'tl.to("#cam_v3", {{ scale: 1.26, duration: 0.6, ease: "power2.inOut" }}, {round(bar(3) + 0.65, 3)});')
