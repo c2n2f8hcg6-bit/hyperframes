@@ -214,14 +214,8 @@
 
       <!-- ============ WORDS (track 1) ============ -->
 %%TEXTS%%
-      <div id="script" class="clip" data-start="%%CARD_START%%" data-duration="%%CARD_DUR%%" data-track-index="1">
-        <span class="sw">this is what</span><span class="sw">proud feels like</span>
-      </div>
-      <div id="endRule" class="clip" data-start="%%CARD_START%%" data-duration="%%CARD_DUR%%" data-track-index="5"></div>
-
       <!-- ============ SOUND ============ -->
       <audio id="music" class="clip" src="assets/music/weongo.m4a" data-start="%%TAP%%" data-duration="%%SONG_DUR%%" data-track-index="6" data-volume="0.9"></audio>
-%%SFX%%
     </div>
 
     <script>
