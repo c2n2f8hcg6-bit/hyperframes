@@ -1,0 +1,140 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "v0->v1",
+      "cut": 2.832,
+      "technique": "zoom-through (push)",
+      "exit": {
+        "selector": "#v0",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#v1",
+        "axis": "z",
+        "dir": 1
+      }
+    },
+    {
+      "id": "v1->v2",
+      "cut": 6.496,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#v1",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#v2",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "v2->v3",
+      "cut": 10.16,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#v2",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#v3",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "v3->v35",
+      "cut": 13.824,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#v3",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#v35",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "v35->v4",
+      "cut": 15.656,
+      "technique": "zoom-through (push)",
+      "exit": {
+        "selector": "#v35",
+        "axis": "z",
+        "dir": 1
+      },
+      "entry": {
+        "selector": "#v4",
+        "axis": "z",
+        "dir": 1
+      }
+    },
+    {
+      "id": "v4->v5",
+      "cut": 19.321,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#v4",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#v5",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "v5->v6",
+      "cut": 22.985,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#v5",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#v6",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "v6->v8",
+      "cut": 26.649,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#v6",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#v8",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "v8->v9",
+      "cut": 33.977,
+      "technique": "cut-the-curve UP (conclusion)",
+      "exit": {
+        "selector": "#v8",
+        "axis": "y",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#v9",
+        "axis": "y",
+        "dir": -1
+      }
+    }
+  ]
+}

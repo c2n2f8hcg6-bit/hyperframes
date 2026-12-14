@@ -493,61 +493,171 @@
         tl.to(sel, { x: 0, y: 0, duration: step, ease: "sine.out" }, at + n * step);
       }
 
-      gsap.set(".cam", { scale: 1, x: 0, y: 0, rotation: 0 });
+      gsap.set(".cam", { scale: 1.22, x: 0, y: 0, rotation: 0 });
       gsap.set("#flash", { opacity: 0 });
       gsap.set(["#barTop", "#barBot"], { scaleY: 1 });
-      tl.fromTo("#cam_v0", { scale: 1.06 }, { scale: 1.14, duration: 2.482, ease: "none" }, 0);
-      tl.to("#cam_v0", { scale: 1.45, duration: 0.35, ease: "power3.in" }, 2.482);
+      tl.fromTo(
+        "#cam_v0",
+        { scale: 1.28 },
+        { scale: 1.5, duration: 0.3, ease: "power4.in", immediateRender: false },
+        2.532,
+      );
       tl.fromTo(
         "#cam_v1",
-        { scale: 1.12 },
-        { scale: 1.0, duration: 3.664, ease: "power2.out" },
+        { scale: 1.0 },
+        { scale: 1.22, duration: 0.3, ease: "power4.out", immediateRender: false },
         2.832,
       );
       tl.fromTo(
+        "#cam_v1",
+        { x: 0 },
+        { x: -110, duration: 0.3, ease: "power4.in", immediateRender: false },
+        6.196,
+      );
+      tl.fromTo(
         "#cam_v2",
-        { scale: 1.03, y: 30 },
-        { scale: 1.15, y: 0, duration: 3.664, ease: "power1.inOut" },
+        { x: 110 },
+        { x: 0, duration: 0.3, ease: "power4.out", immediateRender: false },
         6.496,
       );
       tl.fromTo(
+        "#cam_v2",
+        { x: 0 },
+        { x: -110, duration: 0.3, ease: "power4.in", immediateRender: false },
+        9.86,
+      );
+      tl.fromTo(
         "#cam_v3",
-        { scale: 1.02, y: 60 },
-        { scale: 1.16, y: -20, duration: 3.664, ease: "power1.inOut" },
+        { x: 110 },
+        { x: 0, duration: 0.3, ease: "power4.out", immediateRender: false },
         10.16,
       );
       tl.fromTo(
+        "#cam_v3",
+        { x: 0 },
+        { x: -110, duration: 0.3, ease: "power4.in", immediateRender: false },
+        13.524,
+      );
+      tl.fromTo(
         "#cam_v35",
-        { scale: 1.0 },
-        { scale: 1.1, duration: 1.612, ease: "power1.inOut" },
+        { x: 110 },
+        { x: 0, duration: 0.3, ease: "power4.out", immediateRender: false },
         13.824,
       );
-      tl.to("#cam_v35", { scale: 1.5, duration: 0.22, ease: "power3.in" }, 15.436);
+      tl.fromTo(
+        "#cam_v35",
+        { scale: 1.28 },
+        { scale: 1.5, duration: 0.3, ease: "power4.in", immediateRender: false },
+        15.356,
+      );
       tl.fromTo(
         "#cam_v4",
-        { scale: 1.5 },
-        { scale: 1.06, duration: 0.6, ease: "expo.out" },
+        { scale: 1.0 },
+        { scale: 1.22, duration: 0.3, ease: "power4.out", immediateRender: false },
         15.656,
       );
-      tl.to("#cam_v4", { scale: 1.14, duration: 3.064, ease: "none" }, 16.256);
+      tl.fromTo(
+        "#cam_v4",
+        { x: 0 },
+        { x: -110, duration: 0.3, ease: "power4.in", immediateRender: false },
+        19.021,
+      );
       tl.fromTo(
         "#cam_v5",
-        { scale: 1.0, x: 20 },
-        { scale: 1.1, x: -20, duration: 3.664, ease: "power1.inOut" },
+        { x: 110 },
+        { x: 0, duration: 0.3, ease: "power4.out", immediateRender: false },
         19.321,
       );
       tl.fromTo(
+        "#cam_v5",
+        { x: 0 },
+        { x: -110, duration: 0.3, ease: "power4.in", immediateRender: false },
+        22.685,
+      );
+      tl.fromTo(
         "#cam_v6",
-        { scale: 1.04, y: -30 },
-        { scale: 1.14, y: 10, duration: 3.664, ease: "power1.inOut" },
+        { x: 110 },
+        { x: 0, duration: 0.3, ease: "power4.out", immediateRender: false },
         22.985,
       );
-      gsap.set("#cam_v8", { transformOrigin: "50% 8%" });
+      tl.fromTo(
+        "#cam_v6",
+        { x: 0 },
+        { x: -110, duration: 0.3, ease: "power4.in", immediateRender: false },
+        26.349,
+      );
       tl.fromTo(
         "#cam_v8",
-        { scale: 1.25 },
-        { scale: 1.04, duration: 3.664, ease: "power2.inOut" },
+        { x: 110 },
+        { x: 0, duration: 0.3, ease: "power4.out", immediateRender: false },
         26.649,
+      );
+      tl.fromTo(
+        "#cam_v8",
+        { y: 0 },
+        { y: -110, duration: 0.3, ease: "power4.in", immediateRender: false },
+        33.677,
+      );
+      tl.fromTo(
+        "#cam_v9",
+        { y: 110 },
+        { y: 0, duration: 0.3, ease: "power4.out", immediateRender: false },
+        33.977,
+      );
+      tl.fromTo(
+        "#cam_v0",
+        { scale: 1.22 },
+        { scale: 1.28, duration: 2.532, ease: "none", immediateRender: false },
+        0,
+      );
+      tl.fromTo(
+        "#cam_v1",
+        { scale: 1.22 },
+        { scale: 1.3, duration: 3.064, ease: "power1.inOut", immediateRender: false },
+        3.132,
+      );
+      tl.fromTo(
+        "#cam_v2",
+        { scale: 1.22 },
+        { scale: 1.3, duration: 3.064, ease: "power1.inOut", immediateRender: false },
+        6.796,
+      );
+      tl.fromTo(
+        "#cam_v3",
+        { scale: 1.22 },
+        { scale: 1.3, duration: 3.064, ease: "power1.inOut", immediateRender: false },
+        10.46,
+      );
+      tl.fromTo(
+        "#cam_v5",
+        { scale: 1.22 },
+        { scale: 1.3, duration: 3.064, ease: "power1.inOut", immediateRender: false },
+        19.621,
+      );
+      tl.fromTo(
+        "#cam_v6",
+        { scale: 1.22 },
+        { scale: 1.3, duration: 3.064, ease: "power1.inOut", immediateRender: false },
+        23.285,
+      );
+      tl.fromTo(
+        "#cam_v35",
+        { scale: 1.22 },
+        { scale: 1.28, duration: 1.232, ease: "power1.inOut", immediateRender: false },
+        14.124,
+      );
+      tl.fromTo(
+        "#cam_v4",
+        { scale: 1.22 },
+        { scale: 1.3, duration: 3.065, ease: "power1.inOut", immediateRender: false },
+        15.956,
+      );
+      gsap.set("#cam_v8", { transformOrigin: "50% 8%", scale: 1.34 });
+      tl.fromTo(
+        "#cam_v8",
+        { scale: 1.34 },
+        { scale: 1.22, duration: 3.364, ease: "power2.inOut", immediateRender: false },
+        26.949,
       );
       tl.to(["#barTop", "#barBot"], { scaleY: 1.35, duration: 1.4, ease: "power2.inOut" }, 28.849);
       tl.fromTo(
@@ -558,15 +668,15 @@
       );
       tl.to("#flash", { opacity: 0, duration: 0.6, ease: "power2.out" }, 30.343);
       tl.to(["#barTop", "#barBot"], { scaleY: 0, duration: 0.3, ease: "expo.out" }, 30.313);
-      tl.to("#cam_v8", { scale: 1.1, duration: 0.3, ease: "expo.out" }, 30.313);
+      tl.to("#cam_v8", { scale: 1.32, duration: 0.3, ease: "expo.out" }, 30.313);
       shake("#cam_v8", 30.323, 14, 5, 0.05);
-      tl.to("#cam_v8", { scale: 1.0, duration: 2.6, ease: "power2.out" }, 30.713);
+      tl.to("#cam_v8", { scale: 1.22, duration: 2.4, ease: "power2.out" }, 30.713);
       tl.to(["#barTop", "#barBot"], { scaleY: 1, duration: 0.8, ease: "power2.inOut" }, 32.977);
       tl.fromTo(
         "#cam_v9",
-        { scale: 1.0 },
-        { scale: 1.12, duration: 3.664, ease: "power1.inOut" },
-        33.977,
+        { scale: 1.22 },
+        { scale: 1.3, duration: 3.364, ease: "power1.inOut", immediateRender: false },
+        34.277,
       );
       tl.to("#dip", { opacity: 1, duration: 0.9, ease: "power2.in" }, 36.741);
       kinIn("#k1", [2.832, 3.29], 4.444);

@@ -143,31 +143,56 @@ sfx = ""  # no sound effects: the song carries it
 # calm, cinematic camera: slow pushes and drifts, hard cuts on the bar, one zoom-through, one hit at the drop
 js = []
 A = js.append
-A('gsap.set(".cam", { scale: 1, x: 0, y: 0, rotation: 0 });')
+# ---- seams by the motion doctrine: current LEFT; push zoom-through into "deeper"; UP into the conclusion.
+# Every camera wrapper sits overscaled (BASE) so partial travel never shows an edge; in-shot moves stay >= BASE.
+BASE, TRAVEL, SD = 1.22, 110, 0.3
+A(f'gsap.set(".cam", {{ scale: {BASE}, x: 0, y: 0, rotation: 0 }});')
 A('gsap.set("#flash", { opacity: 0 });')
 A('gsap.set(["#barTop", "#barBot"], { scaleY: 1 });')
-A(f'tl.fromTo("#cam_v0", {{ scale: 1.06 }}, {{ scale: 1.14, duration: {round(T0 - 0.35, 3)}, ease: "none" }}, 0);')
-A(f'tl.to("#cam_v0", {{ scale: 1.45, duration: 0.35, ease: "power3.in" }}, {round(T0 - 0.35, 3)});')
-A(f'tl.fromTo("#cam_v1", {{ scale: 1.12 }}, {{ scale: 1.0, duration: {round(2 * BAR, 3)}, ease: "power2.out" }}, {bar(1)});')
-A(f'tl.fromTo("#cam_v2", {{ scale: 1.03, y: 30 }}, {{ scale: 1.15, y: 0, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(3)});')
-A(f'tl.fromTo("#cam_v3", {{ scale: 1.02, y: 60 }}, {{ scale: 1.16, y: -20, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(5)});')
-A(f'tl.fromTo("#cam_v35", {{ scale: 1.0 }}, {{ scale: 1.1, duration: {round(BAR - 0.22, 3)}, ease: "power1.inOut" }}, {bar(7)});')
-A(f'tl.to("#cam_v35", {{ scale: 1.5, duration: 0.22, ease: "power3.in" }}, {round(bar(8) - 0.22, 3)});')
-A(f'tl.fromTo("#cam_v4", {{ scale: 1.5 }}, {{ scale: 1.06, duration: 0.6, ease: "expo.out" }}, {bar(8)});')
-A(f'tl.to("#cam_v4", {{ scale: 1.14, duration: {round(2 * BAR - 0.6, 3)}, ease: "none" }}, {round(bar(8) + 0.6, 3)});')
-A(f'tl.fromTo("#cam_v5", {{ scale: 1.0, x: 20 }}, {{ scale: 1.1, x: -20, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(10)});')
-A(f'tl.fromTo("#cam_v6", {{ scale: 1.04, y: -30 }}, {{ scale: 1.14, y: 10, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {bar(12)});')
-A('gsap.set("#cam_v8", { transformOrigin: "50% 8%" });')
-A(f'tl.fromTo("#cam_v8", {{ scale: 1.25 }}, {{ scale: 1.04, duration: {round(catch_t, 3)}, ease: "power2.inOut" }}, {SNATCH_IN});')
+ledger = {"fps": 30, "seams": []}
+order = ["v0", "v1", "v2", "v3", "v35", "v4", "v5", "v6", "v8", "v9"]
+starts = {sh["id"]: sh["start"] for sh in shots}
+ends = {sh["id"]: round(sh["start"] + sh["dur"], 3) for sh in shots}
+SEAM_KIND = {"v1": "push", "v4": "push", "v9": "up"}  # keyed by the incoming shot; the rest are LEFT
+for o, i in zip(order, order[1:]):
+    t = starts[i]
+    kind = SEAM_KIND.get(i, "left")
+    if kind == "push":
+        A(f'tl.fromTo("#cam_{o}", {{ scale: 1.28 }}, {{ scale: 1.5, duration: {SD}, ease: "power4.in", immediateRender: false }}, {round(t - SD, 3)});')
+        A(f'tl.fromTo("#cam_{i}", {{ scale: 1.0 }}, {{ scale: {BASE}, duration: {SD}, ease: "power4.out", immediateRender: false }}, {t});')
+        ax, dr, tech = "z", 1, "zoom-through (push)"
+    elif kind == "up":
+        A(f'tl.fromTo("#cam_{o}", {{ y: 0 }}, {{ y: -{TRAVEL}, duration: {SD}, ease: "power4.in", immediateRender: false }}, {round(t - SD, 3)});')
+        A(f'tl.fromTo("#cam_{i}", {{ y: {TRAVEL} }}, {{ y: 0, duration: {SD}, ease: "power4.out", immediateRender: false }}, {t});')
+        ax, dr, tech = "y", -1, "cut-the-curve UP (conclusion)"
+    else:
+        A(f'tl.fromTo("#cam_{o}", {{ x: 0 }}, {{ x: -{TRAVEL}, duration: {SD}, ease: "power4.in", immediateRender: false }}, {round(t - SD, 3)});')
+        A(f'tl.fromTo("#cam_{i}", {{ x: {TRAVEL} }}, {{ x: 0, duration: {SD}, ease: "power4.out", immediateRender: false }}, {t});')
+        ax, dr, tech = "x", -1, "cut-the-curve LEFT"
+    ledger["seams"].append({"id": f"{o}->{i}", "cut": t, "technique": tech,
+        "exit": {"selector": f"#{o}", "axis": ax, "dir": dr}, "entry": {"selector": f"#{i}", "axis": ax, "dir": dr}})
+open("ledger.json", "w").write(json.dumps(ledger, indent=2))
+
+# camera with intent inside each shot: a slow push that never fights the seam vectors
+def push(cid, a, b, s0, s1, ease="power1.inOut"):
+    A(f'tl.fromTo("#cam_{cid}", {{ scale: {s0} }}, {{ scale: {s1}, duration: {round(b - a, 3)}, ease: "{ease}", immediateRender: false }}, {round(a, 3)});')
+push("v0", 0, T0 - SD, BASE, 1.28, "none")  # grows straight into the push seam
+for cid in ["v1", "v2", "v3", "v5", "v6"]:
+    push(cid, starts[cid] + SD, ends[cid] - SD, BASE, 1.3)
+push("v35", starts["v35"] + SD, ends["v35"] - SD, BASE, 1.28)  # grows into the push seam
+push("v4", starts["v4"] + SD, ends["v4"] - SD, BASE, 1.3)
+# snatch: anchored at the top so the bar stays in frame; pulls back through the slow motion, hit on the drop
+A('gsap.set("#cam_v8", { transformOrigin: "50% 8%", scale: 1.34 });')
+push("v8", starts["v8"] + SD, DROP, 1.34, BASE, "power2.inOut")
 A(f'tl.to(["#barTop", "#barBot"], {{ scaleY: 1.35, duration: 1.4, ease: "power2.inOut" }}, {round(SNATCH_IN + 2.2, 3)});')
 A(f'tl.fromTo("#flash", {{ opacity: 0 }}, {{ opacity: 0.75, duration: 0.04, ease: "none", immediateRender: false }}, {round(DROP - 0.02, 3)});')
 A(f'tl.to("#flash", {{ opacity: 0, duration: 0.6, ease: "power2.out" }}, {round(DROP + 0.03, 3)});')
 A(f'tl.to(["#barTop", "#barBot"], {{ scaleY: 0, duration: 0.3, ease: "expo.out" }}, {DROP});')
-A(f'tl.to("#cam_v8", {{ scale: 1.1, duration: 0.3, ease: "expo.out" }}, {DROP});')
+A(f'tl.to("#cam_v8", {{ scale: 1.32, duration: 0.3, ease: "expo.out" }}, {DROP});')
 A(f'shake("#cam_v8", {round(DROP + 0.01, 3)}, 14, 5, 0.05);')
-A(f'tl.to("#cam_v8", {{ scale: 1.0, duration: 2.6, ease: "power2.out" }}, {round(DROP + 0.4, 3)});')
+A(f'tl.to("#cam_v8", {{ scale: {BASE}, duration: 2.4, ease: "power2.out" }}, {round(DROP + 0.4, 3)});')
 A(f'tl.to(["#barTop", "#barBot"], {{ scaleY: 1, duration: 0.8, ease: "power2.inOut" }}, {round(END - 1.0, 3)});')
-A(f'tl.fromTo("#cam_v9", {{ scale: 1.0 }}, {{ scale: 1.12, duration: {round(2 * BAR, 3)}, ease: "power1.inOut" }}, {END});')
+push("v9", END + SD, PROUD_END, BASE, 1.3)
 A(f'tl.to("#dip", {{ opacity: 1, duration: 0.9, ease: "power2.in" }}, {round(PROUD_END - 0.9, 3)});')
 # titles
 A(f'kinIn("#k1", [{bar(1)}, {bar(1, 1)}], {round(bar(2) - 0.22, 3)});')
